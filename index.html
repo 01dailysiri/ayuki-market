@@ -452,6 +452,301 @@ h1 {
   justify-content: center;
 }
 .order-btn:active { transform: scale(.98); }
+
+/* ===== 옵션 선택 (실제 윗치폼 1111362 옵션) ===== */
+.opt-block { margin-top: 16px; }
+.opt-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.opt-title { font-size: 13px; font-weight: 800; }
+.opt-pick { font-size: 13px; font-weight: 800; color: var(--quiet); }
+.opt-solo { font-size: 12px; font-weight: 700; color: var(--quiet); margin: 0 0 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chip {
+  border: 0;
+  border-radius: 10px;
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  min-height: 36px;
+  padding: 8px 13px;
+  cursor: pointer;
+  transition: transform 100ms ease-out;
+}
+.chip:active { transform: scale(.95); }
+.chip.sel { background: var(--key); color: var(--on-key); }
+.chip:disabled { color: var(--faint); text-decoration: line-through; opacity: .5; cursor: default; }
+.opt-hint { font-size: 12px; font-weight: 600; color: var(--faint); padding: 6px 2px 2px; }
+.qty-ctrl {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  background: var(--fill);
+  border-radius: 10px;
+}
+.qty-btn {
+  width: 38px;
+  height: 36px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+.qty-btn:disabled { color: var(--faint); opacity: .45; }
+.qty-num { min-width: 26px; text-align: center; font-size: 14px; font-weight: 800; }
+.sheet-cta {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 10px 18px calc(12px + env(safe-area-inset-bottom));
+  background: var(--card);
+  border-top: 1px solid var(--fill);
+}
+.sheet-cta .order-btn {
+  flex: 1;
+  margin-top: 0;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+.sheet-body .order-btn.ghost {
+  margin-top: 12px;
+  margin-bottom: 8px;
+  background: var(--fill);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ===== 플로팅 장바구니 ===== */
+.cart-fab {
+  position: fixed;
+  z-index: 40;
+  right: max(14px, calc((100vw - 960px) / 2 + 14px));
+  bottom: calc(82px + env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  border-radius: 999px;
+  padding: 11px 15px 11px 13px;
+  background: var(--card);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 6px 22px rgb(0 0 0 / .16), 0 0 0 1px rgb(0 0 0 / .05);
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+.cart-fab:active { transform: scale(.96); }
+.cart-fab .fab-ico { font-size: 17px; line-height: 1; }
+.cart-fab .fab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--red);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+}
+.cart-fab .fab-badge[hidden] { display: none; }
+.cart-fab .fab-total { color: var(--quiet); font-weight: 700; font-size: 13px; }
+.cart-fab .fab-total:empty { display: none; }
+@media (prefers-color-scheme: dark) {
+  .cart-fab { box-shadow: 0 6px 22px rgb(0 0 0 / .55), 0 0 0 1px rgb(255 255 255 / .08); }
+}
+
+/* ===== 장바구니 바텀시트 ===== */
+.cart-head {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--card);
+  padding: 16px 18px 10px;
+}
+.cart-title { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+.cart-count { font-size: 14px; font-weight: 700; color: var(--quiet); }
+.cart-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--fill);
+  color: var(--text);
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+}
+.cart-body { padding: 0 18px calc(20px + env(safe-area-inset-bottom)); }
+.cart-empty { padding: 40px 0 44px; text-align: center; color: var(--quiet); font-size: 14px; line-height: 1.6; }
+.ci { display: flex; flex-direction: column; gap: 9px; padding: 13px 0; border-bottom: 1px solid var(--fill); }
+.ci-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.ci-name { font-size: 14px; font-weight: 800; line-height: 1.35; }
+.ci-opt { margin-top: 2px; font-size: 12px; color: var(--quiet); font-weight: 600; }
+.ci-del {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--quiet);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.ci-bot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ci-sum { font-size: 14px; font-weight: 800; min-width: 72px; text-align: right; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.seg-btn {
+  border: 0;
+  border-radius: 12px;
+  background: var(--fill);
+  color: var(--quiet);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 11px 6px;
+  cursor: pointer;
+}
+.seg-btn.sel { background: var(--key); color: var(--on-key); }
+.sum-box {
+  margin-top: 12px;
+  background: var(--fill);
+  border-radius: 14px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.sum-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: var(--quiet); font-weight: 600; }
+.sum-row.total {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px dashed rgb(128 128 128 / .35);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text);
+}
+.sum-row.total b { font-size: 19px; }
+.fld { display: block; margin-top: 10px; }
+.fld > span { display: block; font-size: 12px; font-weight: 700; color: var(--quiet); margin-bottom: 5px; }
+.fld em { font-style: normal; font-weight: 600; color: var(--faint); }
+.fld input {
+  width: 100%;
+  height: 42px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  padding: 0 12px;
+  outline: none;
+}
+.fld input:focus { box-shadow: 0 0 0 2px var(--key); }
+.fld input::placeholder { color: var(--faint); }
+.copy-big {
+  margin-top: 14px;
+  border: 0;
+  width: 100%;
+  font-family: inherit;
+  cursor: pointer;
+}
+.cart-note { margin: 9px 0 0; font-size: 12px; color: var(--quiet); line-height: 1.5; text-align: center; }
+.copy-box { margin-top: 12px; background: var(--fill); border-radius: 14px; padding: 12px 13px; }
+.copy-box[hidden] { display: none; }
+.copy-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--quiet);
+  margin-bottom: 8px;
+}
+.copy-head button {
+  border: 0;
+  background: var(--card);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.copy-box textarea {
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12.5px;
+  line-height: 1.55;
+  padding: 10px 11px;
+  resize: none;
+  outline: none;
+}
+.copy-hint { margin: 8px 0 0; font-size: 12px; line-height: 1.5; color: var(--quiet); }
+.copy-kakao {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ===== 토스트 ===== */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 12px);
+  z-index: 80;
+  max-width: calc(100vw - 32px);
+  background: rgb(17 18 20 / .93);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 10px 15px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease-out, transform 180ms ease-out;
+  text-align: center;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-color-scheme: dark) {
+  .toast { background: rgb(244 245 247 / .95); color: #111214; }
+}
 </style>
 </head>
 <body>
@@ -498,6 +793,20 @@ h1 {
         <span id="sPrice"></span>
         <span class="sheet-price-note" id="sPriceNote"></span>
       </div>
+
+      <div class="opt-block" id="sOptBlock">
+        <div class="opt-head">
+          <span class="opt-title">옵션 선택</span>
+          <span class="opt-pick" id="sPick"></span>
+        </div>
+        <div class="opt-solo" id="sSoloColor" style="display:none"></div>
+        <div id="sColorRow" style="display:none; margin-bottom:8px">
+          <div class="chips" id="sColorChips"></div>
+        </div>
+        <div class="chips" id="sSizeChips"></div>
+        <div class="opt-hint" id="sSizeHint" style="display:none"></div>
+      </div>
+
       <div class="facts">
         <div class="fact">
           <div class="fact-label">컬러</div>
@@ -514,18 +823,56 @@ h1 {
       </div>
       <div class="warn" id="sWarn" style="display:none"></div>
       <p class="ship-info">오후 3시 30분 이전 입금 시 당일발송 · 일반택배 4,000원 / 제주·도서산간 7,000원</p>
-      <a class="order-btn" href="https://witchform.com/formViewer/slim.php?idx=1111362">주문서에서 바로 주문하기</a>
+      <a class="order-btn ghost" href="https://witchform.com/formViewer/slim.php?idx=1111362" target="_blank" rel="noopener">윗치폼으로 주문하기 (안전결제)</a>
+    </div>
+    <div class="sheet-cta">
+      <div class="qty-ctrl">
+        <button type="button" class="qty-btn" id="dQtyMinus" aria-label="수량 줄이기">−</button>
+        <span class="qty-num" id="dQty">1</span>
+        <button type="button" class="qty-btn" id="dQtyPlus" aria-label="수량 늘리기">+</button>
+      </div>
+      <button type="button" class="order-btn" id="addCartBtn">장바구니 담기</button>
     </div>
   </div>
 </div>
 
+<div class="backdrop" id="cartBackdrop" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cartTitle" id="cartSheet">
+    <div class="cart-head">
+      <h2 class="cart-title" id="cartTitle">장바구니 <span class="cart-count" id="cartCount"></span></h2>
+      <button type="button" class="cart-close" id="cartCloseBtn" aria-label="닫기">×</button>
+    </div>
+    <div class="cart-body" id="cartBody"></div>
+  </div>
+</div>
+
+<button type="button" class="cart-fab" id="cartFab" aria-label="장바구니 열기">
+  <span class="fab-ico" aria-hidden="true">🛒</span>
+  <span class="fab-label">장바구니</span>
+  <span class="fab-badge" id="cartBadge" hidden>0</span>
+  <span class="fab-total" id="cartFabTotal"></span>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
 const ITEMS = [{"id": 1, "img": "img/p01_1.jpg?v=2", "cat": "패딩", "name": "더도그페이스 패딩조끼", "price": "16,000원", "priceNum": 16000, "priceNote": "2XL~4XL 17,000원", "colors": "핑크 · 블랙", "sizes": "S~4XL", "sizeDetail": ["핑크: S(36×25) · M(42×29) · L(50×33) · XL(58×37) · 2XL(65×42) · 3XL(73×50) · 4XL(80×60)", "블랙: M(42×29) · L(50×33)"], "material": "충전재: 솜패딩", "note": "", "imgs": ["img/p01_1.jpg?v=2", "img/p01_2.jpg?v=2"]}, {"id": 2, "img": "img/p02_1.jpg", "cat": "티·후드", "name": "더도그페이스 기모 후드티", "price": "8,000원", "priceNum": 8000, "priceNote": "2XL~5XL 9,000원", "colors": "블랙 · 그레이 · 핑크 · 레드", "sizes": "XS~5XL", "sizeDetail": ["블랙: XS(28×20) · S(34×24) · M(36×26) · L(42×28) · XL(46×32) · 2XL(52×34) · 3XL(57×38) · 4XL(61×44) · 5XL(64×46)", "그레이 · 핑크 · 레드: 상세 옵션 확인"], "material": "안감: 피치기모", "note": "", "imgs": ["img/p02_1.jpg", "img/p02_2.jpg"]}, {"id": 3, "img": "img/p03_1.jpg?v=2", "cat": "조끼", "name": "무스탕", "price": "8,500원", "priceNum": 8500, "priceNote": "", "colors": "브라운 · 아이보리", "sizes": "XS~XL", "sizeDetail": ["XS(32×20) · S(37×25) · M(42×30) · L(47×35) · XL(52×40)", "브라운: XS · M · L · XL / 아이보리: XS · S · M · L · XL"], "material": "겉면 스웨이드 · 안감 양털(뽀글이)", "note": "산책 시 옷 고리 대신 하네스/목줄 착용 권장 · 찍찍이·모자 미포함", "imgs": ["img/p03_1.jpg?v=2", "img/p03_2.jpg?v=2"]}, {"id": 4, "img": "img/p04_1.jpg", "cat": "올인원", "name": "더도그페이스 올인원", "price": "13,000원", "priceNum": 13000, "priceNote": "", "colors": "머스타드", "sizes": "S~XXL", "sizeDetail": ["S(35×25) · M(40×30) · L(45×35) · XL(50×40) · XXL(55×45)"], "material": "충전재: 솜패딩", "note": "산책 시 옷 고리 대신 하네스/목줄 착용 권장", "imgs": ["img/p04_1.jpg", "img/p04_2.jpg", "img/p04_3.jpg", "img/p04_4.jpg"]}, {"id": 5, "img": "img/p05_1.jpg", "cat": "니트·가디건", "name": "디올 가디건", "price": "13,500원", "priceNum": 13500, "priceNote": "", "colors": "단일 컬러", "sizes": "M~2XL", "sizeDetail": ["M(35×25) · L(40×30) · XL(45×35) · 2XL(50×40)"], "material": "소재: 니트", "note": "", "imgs": ["img/p05_1.jpg", "img/p05_2.jpg", "img/p05_3.jpg"]}, {"id": 6, "img": "img/p06_1.jpg", "cat": "패딩", "name": "더펫페이스 플리스 패딩", "price": "13,000원", "priceNum": 13000, "priceNote": "똑딱이", "colors": "블루 · 연그레이", "sizes": "S~2XL", "sizeDetail": ["S(34×25) · M(38×30) · L(42×35) · XL(50×40) · 2XL(54×45)", "블루: S~2XL / 연그레이: L~2XL"], "material": "폴리에스터 후리스 · 충전재: 솜패딩", "note": "산책 시 옷 고리 대신 하네스/목줄 착용 권장", "imgs": ["img/p06_1.jpg", "img/p06_2.jpg", "img/p06_3.jpg"]}, {"id": 7, "img": "img/p07_1.jpg", "cat": "조끼", "name": "도그페이스 플리스", "price": "11,000원", "priceNum": 11000, "priceNote": "똑딱이", "colors": "블루 · 핑크", "sizes": "S~XL", "sizeDetail": ["S(34×25) · M(38×30) · L(44×35) · XL(48×40)", "블루: S · L · XL / 핑크: S · M · L · XL"], "material": "폴리에스터 후리스(양털)", "note": "", "imgs": ["img/p07_1.jpg", "img/p07_2.jpg", "img/p07_3.jpg", "img/p07_4.jpg"]}, {"id": 8, "img": "img/p08_1.jpg", "cat": "니트·가디건", "name": "멍버리", "price": "13,500원", "priceNum": 13500, "priceNote": "", "colors": "단일 컬러", "sizes": "XS~XL", "sizeDetail": ["XS(30×20) · S(35×25) · M(40×30) · L(45×35) · XL(50×40)"], "material": "", "note": "", "imgs": ["img/p08_1.jpg", "img/p08_2.jpg", "img/p08_3.jpg"]}, {"id": 9, "img": "img/p09_1.jpg", "cat": "패딩", "name": "멍넬 공주 치마 패딩", "price": "15,000원", "priceNum": 15000, "priceNote": "", "colors": "블랙", "sizes": "XS~XL", "sizeDetail": ["XS(28×20) · S(34×25) · M(38×30) · XL(48×40)"], "material": "충전재: 솜패딩", "note": "산책 시 옷 고리 대신 하네스/목줄 착용 권장", "imgs": ["img/p09_1.jpg"]}, {"id": 10, "img": "img/p10_1.jpg", "cat": "패딩", "name": "핑크 패딩", "price": "12,500원", "priceNum": 12500, "priceNote": "", "colors": "핑크", "sizes": "S~2XL", "sizeDetail": ["S(35×25) · M(40×30) · L(45×35) · XL(50×40) · 2XL(55×45)"], "material": "충전재: 솜패딩", "note": "", "imgs": ["img/p10_1.jpg", "img/p10_2.jpg"]}, {"id": 11, "img": "img/p11_1.jpg", "cat": "니트·가디건", "name": "루이비멍", "price": "12,500원", "priceNum": 12500, "priceNote": "", "colors": "단일 컬러", "sizes": "M~XL", "sizeDetail": ["M(40×30) · L(45×35) · XL(50×40)"], "material": "소재: 니트", "note": "", "imgs": ["img/p11_1.jpg", "img/p11_2.jpg", "img/p11_3.jpg"]}, {"id": 12, "img": "img/p12_1.jpg", "cat": "올인원", "name": "올인원 팬더", "price": "9,500원", "priceNum": 9500, "priceNote": "", "colors": "팬더색", "sizes": "S~XL", "sizeDetail": ["S(32×23) · M(38×28) · L(44×33) · XL(48×40)"], "material": "소재: 플란넬", "note": "", "imgs": ["img/p12_1.jpg", "img/p12_2.jpg"]}, {"id": 13, "img": "img/p13_1.jpg", "cat": "올인원", "name": "나인 양털 올인원 코트", "price": "12,500원", "priceNum": 12500, "priceNote": "", "colors": "아이보리", "sizes": "S~XL", "sizeDetail": ["S(34-36×22) · M(39-41×27) · L(43-45×32) · XL(48-50×36)"], "material": "폴리에스테르 · 면 (안감: 도톰한 털 안감)", "note": "", "imgs": ["img/p13_1.jpg", "img/p13_2.jpg", "img/p13_3.jpg"]}, {"id": 14, "img": "img/p14_1.jpg", "cat": "패딩", "name": "멍품삼각로고패딩조끼", "price": "13,500원", "priceNum": 13500, "priceNote": "모자 탈부착", "colors": "단일 컬러", "sizes": "S~XL", "sizeDetail": ["S(32×24) · M(37×29) · L(42×34) · XL(50×39)"], "material": "충전재: 솜패딩", "note": "", "imgs": ["img/p14_1.jpg"]}, {"id": 15, "img": "img/p15_1.jpg", "cat": "올인원", "name": "루돌프 올인원 뽀글이", "price": "8,000원", "priceNum": 8000, "priceNote": "", "colors": "레드 · 브라운", "sizes": "M~XL", "sizeDetail": ["레드: L(45×35)", "브라운: M(40×30) · L(45×35) · XL(50×40)"], "material": "폴리에스터 후리스(양털)", "note": "", "imgs": ["img/p15_1.jpg", "img/p15_2.jpg"]}, {"id": 16, "img": "img/p16_1.jpg", "cat": "티·후드", "name": "바인딩 배색 자수 티", "price": "6,500원", "priceNum": 6500, "priceNote": "", "colors": "차콜 · 그린", "sizes": "S~L", "sizeDetail": ["차콜: S(34×25)", "그린: M(38×30) · L(44×35)"], "material": "소재: 데롱 (부드럽고 따뜻한 겨울 보온 원단)", "note": "", "imgs": ["img/p16_1.jpg", "img/p16_2.jpg", "img/p16_3.jpg"]}, {"id": 17, "img": "img/p17_1.jpg", "cat": "올인원", "name": "스마일 코듀로이 올인원 패딩", "price": "13,000원", "priceNum": 13000, "priceNote": "", "colors": "스카이 블루 · 그린 · 브라운", "sizes": "S · XL", "sizeDetail": ["스카이 블루 · 브라운: S(35×25)", "그린: S(35×25) · XL(50×40)"], "material": "겉감 면 · 안감 털 · 충전재: 솜패딩", "note": "", "imgs": ["img/p17_1.jpg", "img/p17_2.jpg", "img/p17_3.jpg", "img/p17_4.jpg"]}, {"id": 18, "img": "img/p18_1.jpg", "cat": "티·후드", "name": "기본 하트티", "price": "7,000원", "priceNum": 7000, "priceNote": "똑딱이", "colors": "블루 · 그린 · 연브라운", "sizes": "S~L", "sizeDetail": ["S(30×27) · M · L(39×36)"], "material": "소재: 폴리에스테르", "note": "", "imgs": ["img/p18_1.jpg", "img/p18_2.jpg", "img/p18_3.jpg", "img/p18_4.jpg"]}, {"id": 19, "img": "img/p19_1.jpg", "cat": "조끼", "name": "독페 플리스 조끼", "price": "11,000원", "priceNum": 11000, "priceNote": "", "colors": "연브라운 · 블랙", "sizes": "M · 2XL", "sizeDetail": ["M(42×30) · 2XL(57×45)"], "material": "폴리에스터 후리스(양털)", "note": "", "imgs": ["img/p19_1.jpg", "img/p19_2.jpg", "img/p19_3.jpg"]}, {"id": 20, "img": "img/p20_1.jpg", "cat": "니트·가디건", "name": "크롬하츠 가디건", "price": "11,500원", "priceNum": 11500, "priceNote": "", "colors": "그레이", "sizes": "S · XL", "sizeDetail": ["그레이: S(35×25) · XL(50×40)"], "material": "", "note": "", "imgs": ["img/p20_1.jpg", "img/p20_2.jpg"]}, {"id": 21, "img": "img/p21_1.jpg", "cat": "조끼", "name": "곰돌이 뽀글이 조끼", "price": "8,000원", "priceNum": 8000, "priceNote": "", "colors": "아이보리 · 브라운", "sizes": "S~XL", "sizeDetail": ["아이보리: S(32×20) · XL(47×35)", "브라운: S(32×20) · M(37×25)"], "material": "폴리에스터 후리스(양털)", "note": "", "imgs": ["img/p21_1.jpg", "img/p21_2.jpg"]}, {"id": 22, "img": "img/p22_1.jpg", "cat": "패딩", "name": "굿럭 소매 체크 패딩", "price": "10,000원", "priceNum": 10000, "priceNote": "", "colors": "베이지", "sizes": "S · XL", "sizeDetail": ["S(35×25) · XL(50×40)"], "material": "충전재: 솜패딩", "note": "산책 시 옷 고리 대신 하네스/목줄 착용 권장", "imgs": ["img/p22_1.jpg", "img/p22_2.jpg", "img/p22_3.jpg", "img/p22_4.jpg"]}, {"id": 23, "img": "img/p23_1.jpg", "cat": "패딩", "name": "럭기 깔깔이 패딩", "price": "11,500원", "priceNum": 11500, "priceNote": "똑딱이", "colors": "연보라노랑", "sizes": "XL", "sizeDetail": ["XL(48×36)"], "material": "충전재: 솜패딩", "note": "산책 시 옷 고리 대신 하네스/목줄 착용 권장", "imgs": ["img/p23_1.jpg", "img/p23_2.jpg", "img/p23_3.jpg"]}, {"id": 24, "img": "img/p24_1.jpg", "cat": "조끼", "name": "할무이 김장 조끼", "price": "8,000원", "priceNum": 8000, "priceNote": "", "colors": "밝은색 · 어두운색", "sizes": "M~XL", "sizeDetail": ["M(38×30) · L(44×35) · XL(48×40)"], "material": "안감: 기모", "note": "", "imgs": ["img/p24_1.jpg", "img/p24_2.jpg", "img/p24_3.jpg"]}, {"id": 25, "img": "img/p25_1.jpg", "cat": "티·후드", "name": "스마일 플라워 기본티", "price": "6,500원", "priceNum": 6500, "priceNote": "", "colors": "핑크 · 블루", "sizes": "S~XL", "sizeDetail": ["S(30×27) · M · L(39×36) · XL"], "material": "소재: 폴리에스테르", "note": "", "imgs": ["img/p25_1.jpg", "img/p25_2.jpg", "img/p25_3.jpg"]}, {"id": 26, "img": "img/p26_1.jpg", "cat": "티·후드", "name": "스투시 후드", "price": "8,500원", "priceNum": 8500, "priceNote": "", "colors": "화이트 · 블랙", "sizes": "S~XL", "sizeDetail": ["화이트: M · L · XL / 블랙: S · M · L", "S(34×25) · M(38×30) · L(44×35) · XL(48×40)"], "material": "겉감 폴리에스테르 · 안감 피치기모", "note": "", "imgs": ["img/p26_1.jpg", "img/p26_2.jpg"]}];
+const OPTIONS = {"17":[{"c":"스카이 블루","list":[["S",13000,1,0,"스마일 코듀로이 올인원 패딩 (스카이 블루) S"]]},{"c":"브라운","list":[["S",13000,1,0,"스마일 코듀로이 올인원 패딩 (브라운) S"]]},{"c":"그린","list":[["S",13000,1,0,"스마일 코듀로이 올인원 패딩 (그린) S"],["XL",13000,1,0,"스마일 코듀로이 올인원 패딩 (그린) XL"]]}],"22":[{"c":"베이지","list":[["S",10000,1,0,"굿럭 소매 체크 패딩 (베이지) S"],["XL",10000,1,0,"굿럭 소매 체크 패딩 (베이지) XL"]]}],"16":[{"c":"차콜","list":[["S",6500,1,0,"바인딩 배색 자수 티 (차콜) S"]]},{"c":"그린","list":[["M",6500,1,0,"바인딩 배색 자수 티 (그린) M"],["L",6500,2,0,"바인딩 배색 자수 티 (그린) L"]]}],"21":[{"c":"아이보리","list":[["S",8000,1,0,"곰돌이 뽀글이 조끼 (아이보리) S"],["XL",8000,1,0,"곰돌이 뽀글이 조끼 (아이보리) XL"]]},{"c":"브라운","list":[["S",8000,1,0,"곰돌이 뽀글이 조끼 (브라운) S"],["M",8000,1,0,"곰돌이 뽀글이 조끼 (브라운) M"]]}],"12":[{"c":"팬더색","list":[["S",9500,2,0,"올인원 팬더 (팬더색) S"],["M",9500,1,0,"올인원 팬더 (팬더색) M"],["L",9500,1,0,"올인원 팬더 (팬더색) L"],["XL",9500,1,0,"올인원 팬더 (팬더색) XL"]]}],"13":[{"c":"아이보리","list":[["S",12500,1,0,"나인 양털 올인원 코트 (아이보리) S"],["M",12500,2,0,"나인 양털 올인원 코트 (아이보리) M"],["XL",12500,1,0,"나인 양털 올인원 코트 (아이보리) XL"]]}],"15":[{"c":"레드","list":[["L",8000,1,0,"루돌프 올인원 뽀글이 (레드) L"]]},{"c":"브라운","list":[["M",8000,2,0,"루돌프 올인원 뽀글이 (브라운) M"],["L",8000,1,0,"루돌프 올인원 뽀글이 (브라운) L"],["XL",8000,1,0,"루돌프 올인원 뽀글이 (브라운) XL"]]}],"20":[{"c":"그레이","list":[["S",11500,1,0,"크롬하츠 가디건 (그레이) S"],["XL",11500,1,0,"크롬하츠 가디건 (그레이) XL"]]}],"4":[{"c":"머스타드","list":[["S",13000,5,0,"더도그페이스 올인원 (머스타드) S"],["M",13000,2,0,"더도그페이스 올인원 (머스타드) M"],["L",13000,2,0,"더도그페이스 올인원 (머스타드) L"],["XL",13000,6,0,"더도그페이스 올인원 (머스타드) XL"],["XXL",13000,3,0,"더도그페이스 올인원 (머스타드) XXL"]]}],"1":[{"c":"핑크","list":[["S",16000,3,0,"더도그페이스 패딩조끼 (핑크) S"],["M",16000,17,0,"더도그페이스 패딩조끼 (핑크) M"],["L",16000,18,0,"더도그페이스 패딩조끼 (핑크) L"],["XL",16000,18,0,"더도그페이스 패딩조끼 (핑크) XL"],["XXL",17000,10,0,"더도그페이스 패딩조끼 (핑크) XXL"],["3XL",17000,20,0,"더도그페이스 패딩조끼 (핑크) 3XL"],["4XL",17000,10,0,"더도그페이스 패딩조끼 (핑크) 4XL"]]},{"c":"블랙","list":[["S",16000,15,0,"더도그페이스 패딩조끼 (블랙) S"],["M",16000,16,0,"더도그페이스 패딩조끼 (블랙) M"],["L",16000,19,0,"더도그페이스 패딩조끼 (블랙) L"],["XL",16000,14,0,"더도그페이스 패딩조끼 (블랙) XL"],["2XL",17000,20,0,"더도그페이스 패딩조끼 (블랙) 2XL"],["3XL",17000,20,0,"더도그페이스 패딩조끼 (블랙) 3XL"],["4XL",17000,5,0,"더도그페이스 패딩조끼 (블랙) 4XL"]]}],"2":[{"c":"블랙","list":[["XS",8000,5,0,"더도그페이스 기모 후드티 (블랙) XS"],["S",8000,18,0,"더도그페이스 기모 후드티 (블랙) S"],["M",8000,18,0,"더도그페이스 기모 후드티 (블랙) M"],["L",8000,19,0,"더도그페이스 기모 후드티 (블랙) L"],["XL",8000,19,0,"더도그페이스 기모 후드티 (블랙) XL"],["2XL",9000,20,0,"더도그페이스 기모 후드티 (블랙) 2XL"],["3XL",9000,20,0,"더도그페이스 기모 후드티 (블랙) 3XL"],["4XL",9000,20,0,"더도그페이스 기모 후드티 (블랙) 4XL"],["5XL",9000,20,0,"더도그페이스 기모 후드티 (블랙) 5XL"]]},{"c":"그레이","list":[["XS",8000,5,0,"더도그페이스 기모 후드티 (그레이) XS"]]},{"c":"핑크","list":[["XS",8000,5,0,"더도그페이스 기모 후드티 (핑크) XS"],["S",8000,10,0,"더도그페이스 기모 후드티 (핑크) S"],["L",8000,20,0,"더도그페이스 기모 후드티 (핑크) L"],["2XL",9000,10,0,"더도그페이스 기모 후드티 (핑크) 2XL"],["3XL",9000,10,0,"더도그페이스 기모 후드티 (핑크) 3XL"],["5XL",9000,10,0,"더도그페이스 기모 후드티 (핑크) 5XL"]]},{"c":"레드","list":[["XS",8000,4,0,"더도그페이스 기모 후드티 (레드) XS"],["L",8000,1,0,"더도그페이스 기모 후드티 (레드) L"],["4XL",9000,10,0,"더도그페이스 기모 후드티 (레드) 4XL"],["5XL",9000,10,0,"더도그페이스 기모 후드티 (레드) 5XL"]]}],"14":[{"c":null,"list":[["S",13500,7,0,"멍품삼각로고패딩조끼 S"],["M",13500,5,0,"멍품삼각로고패딩조끼 M"],["L",13500,5,0,"멍품삼각로고패딩조끼 L"],["XL",13500,7,0,"멍품삼각로고패딩조끼 XL"]]}],"9":[{"c":null,"list":[["XS",15000,1,0,"멍넬 공주 치마 패딩 XS"],["S",15000,3,0,"멍넬 공주 치마 패딩 S"],["M",15000,2,0,"멍넬 공주 치마 패딩 M"],["XL",15000,5,0,"멍넬 공주 치마 패딩 XL"]]}],"8":[{"c":null,"list":[["XS",13500,1,0,"멍버리 XS"],["S",13500,3,0,"멍버리 S"],["M",13500,1,0,"멍버리 M"],["L",13500,3,0,"멍버리 L"],["XL",13500,2,0,"멍버리 XL"]]}],"10":[{"c":null,"list":[["S",12500,2,0,"핑크 패딩 S"],["M",12500,4,0,"핑크 패딩 M"],["L",12500,4,0,"핑크 패딩 L"],["XL",12500,4,0,"핑크 패딩 XL"],["2XL",12500,4,0,"핑크 패딩 2XL"]]}],"6":[{"c":"블루","list":[["S",13000,10,0,"더펫페이스 플리스 패딩 (블루) S"],["M",13000,20,0,"더펫페이스 플리스 패딩 (블루) M"],["L",13000,20,0,"더펫페이스 플리스 패딩 (블루) L"],["XL",13000,19,0,"더펫페이스 플리스 패딩 (블루) XL"],["2XL",13000,20,0,"더펫페이스 플리스 패딩 (블루) 2XL"]]},{"c":"연그레이","list":[["L",13000,10,0,"더펫페이스 플리스 패딩 (연그레이) L"],["XL",13000,9,0,"더펫페이스 플리스 패딩 (연그레이) XL"],["2XL",13000,10,0,"더펫페이스 플리스 패딩 (연그레이) 2XL"]]}],"7":[{"c":"블루","list":[["S",11000,10,0,"도그페이스 플리스 (블루) S"],["L",11000,9,0,"도그페이스 플리스 (블루) L"],["XL",11000,8,0,"도그페이스 플리스 (블루) XL"]]},{"c":"핑크","list":[["S",11000,10,0,"도그페이스 플리스 (핑크) S"],["M",11000,4,0,"도그페이스 플리스 (핑크) M"],["L",11000,10,0,"도그페이스 플리스 (핑크) L"],["XL",11000,7,0,"도그페이스 플리스 (핑크) XL"]]}],"18":[{"c":"블루","list":[["S",7000,10,0,"기본 하트티 (블루) S"],["M",7000,10,0,"기본 하트티 (블루) M"],["L",7000,9,0,"기본 하트티 (블루) L"]]},{"c":"그린","list":[["S",7000,10,0,"기본 하트티 (그린) S"]]},{"c":"연브라운","list":[["S",7000,10,0,"기본 하트티 (연브라운) S"],["M",7000,10,0,"기본 하트티 (연브라운) M"]]}],"23":[{"c":"연보라노랑","list":[["XL",11500,4,0,"럭기 깔깔이 패딩 (연보라노랑) XL"]]}],"11":[{"c":null,"list":[["M",12500,7,0,"루이비멍 M"],["L",12500,10,0,"루이비멍 L"],["XL",12500,9,0,"루이비멍 XL"]]}],"3":[{"c":"브라운","list":[["XS",8500,4,0,"무스탕 (브라운) XS"],["S",8500,9,0,"무스탕 (브라운) S"],["M",8500,7,0,"무스탕 (브라운) M"],["L",8500,15,0,"무스탕 (브라운) L"],["XL",8500,6,0,"무스탕 (브라운) XL"]]},{"c":"아이보리","list":[["XS",8500,5,0,"무스탕 (아이보리) XS"],["S",8500,35,0,"무스탕 (아이보리) S"],["M",8500,34,0,"무스탕 (아이보리) M"],["L",8500,35,0,"무스탕 (아이보리) L"],["XL",8500,39,0,"무스탕 (아이보리) XL"]]}],"5":[{"c":null,"list":[["M",13500,9,0,"디올 가디건 M"],["L",13500,10,0,"디올 가디건 L"],["XL",13500,9,0,"디올 가디건 XL"],["2XL",13500,10,0,"디올 가디건 2XL"]]}],"19":[{"c":"연브라운·블랙","list":[["M",11000,10,0,"독페 플리스 조끼 연브라운·블랙 M"],["2XL",11000,10,0,"독페 플리스 조끼 연브라운·블랙 2XL"]]}],"24":[{"c":"밝은색","list":[["M",8000,3,0,"할무이 김장 조끼 (밝은색) M"],["L",8000,3,0,"할무이 김장 조끼 (밝은색) L"],["XL",8000,3,0,"할무이 김장 조끼 (밝은색) XL"]]},{"c":"어두운색","list":[["M",8000,1,0,"할무이 김장 조끼 (어두운색) M"],["L",8000,3,0,"할무이 김장 조끼 (어두운색) L"],["XL",8000,2,0,"할무이 김장 조끼 (어두운색) XL"]]}],"25":[{"c":"핑크","list":[["S",6500,3,0,"스마일 플라워 기본티 (핑크) S"],["M",6500,3,0,"스마일 플라워 기본티 (핑크) M"],["L",6500,3,0,"스마일 플라워 기본티 (핑크) L"],["XL",6500,4,0,"스마일 플라워 기본티 (핑크) XL"]]},{"c":"블루","list":[["S",6500,3,0,"스마일 플라워 기본티 (블루) S"],["M",6500,3,0,"스마일 플라워 기본티 (블루) M"],["L",6500,2,0,"스마일 플라워 기본티 (블루) L"],["XL",6500,3,0,"스마일 플라워 기본티 (블루) XL"]]}],"26":[{"c":"화이트","list":[["M",8500,3,0,"스투시 후드 (화이트) M"],["L",8500,3,0,"스투시 후드 (화이트) L"],["XL",8500,3,0,"스투시 후드 (화이트) XL"]]},{"c":"블랙","list":[["S",8500,3,0,"스투시 후드 (블랙) S"],["M",8500,3,0,"스투시 후드 (블랙) M"],["L",8500,3,0,"스투시 후드 (블랙) L"],["XL",8500,2,0,"스투시 후드 (블랙) XL"]]}]};
 const CATS = ["전체", "패딩", "조끼", "올인원", "니트·가디건", "티·후드"];
 const SORTS = ["기본순", "낮은 가격순", "높은 가격순"];
+const KAKAO_URL = "https://pf.kakao.com/_VSjxiX/chat";
+const SHIP = {
+  normal: { name: "일반택배", fee: 4000 },
+  jeju: { name: "제주·도서산간", fee: 7000 }
+};
+const CART_KEY = "ayuki_cart_v1";
+const MAX_QTY = 10;
 
 let activeCat = "전체";
 let sortIdx = 0;
+let detail = { item: null, colorIdx: -1, sizeIdx: -1, qty: 1 };
+let orderInfo = { name: "", phone: "", addr: "" };
+let toastTimer = 0;
 
 const tabsEl = document.getElementById("tabs");
 const gridEl = document.getElementById("grid");
@@ -533,10 +880,27 @@ const countEl = document.getElementById("count");
 const qEl = document.getElementById("q");
 const sortBtn = document.getElementById("sortBtn");
 const backdrop = document.getElementById("backdrop");
+const cartBackdrop = document.getElementById("cartBackdrop");
 const sGallery = document.getElementById("sGallery");
 const gCounter = document.getElementById("gCounter");
 const gDots = document.getElementById("gDots");
+const cartFab = document.getElementById("cartFab");
+const toastEl = document.getElementById("toast");
 let currentImgs = [];
+
+let cart = loadCart();
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function won(n) { return Number(n).toLocaleString("ko-KR") + "원"; }
+
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+}
 
 function renderTabs() {
   tabsEl.innerHTML = CATS.map(c =>
@@ -597,16 +961,130 @@ sGallery.addEventListener("scroll", () => {
   updateDots(idx);
 });
 
+/* ---------- 상품 상세 + 옵션 선택 ---------- */
+function optGroups(p) { return OPTIONS[p.id] || []; }
+
+function resetDetailSelection(p) {
+  const groups = optGroups(p);
+  detail = { item: p, colorIdx: -1, sizeIdx: -1, qty: 1 };
+  if (groups.length === 1) {
+    detail.colorIdx = 0;
+    const avail = groups[0].list.filter(o => !o[3]);
+    if (avail.length === 1) detail.sizeIdx = groups[0].list.indexOf(avail[0]);
+  }
+}
+
+function selectedOption() {
+  if (!detail.item) return null;
+  const groups = optGroups(detail.item);
+  if (detail.colorIdx < 0 || detail.sizeIdx < 0) return null;
+  const g = groups[detail.colorIdx];
+  const raw = g && g.list[detail.sizeIdx];
+  if (!raw) return null;
+  return { group: g, size: raw[0], price: raw[1], stock: raw[2], soldout: !!raw[3], oname: raw[4] };
+}
+
+function displayColor(p, g) {
+  if (g && g.c) return g.c;
+  if (p.colors && p.colors !== "단일 컬러") return p.colors;
+  return "";
+}
+
+function renderDetailOptions() {
+  const p = detail.item;
+  if (!p) return;
+  const groups = optGroups(p);
+  const colorRow = document.getElementById("sColorRow");
+  const colorChips = document.getElementById("sColorChips");
+  const soloColor = document.getElementById("sSoloColor");
+  const sizeChips = document.getElementById("sSizeChips");
+  const sizeHint = document.getElementById("sSizeHint");
+  const pick = document.getElementById("sPick");
+
+  if (groups.length > 1) {
+    colorRow.style.display = "";
+    soloColor.style.display = "none";
+    colorChips.innerHTML = groups.map((g, gi) => {
+      const out = g.list.every(o => o[3]);
+      return `<button type="button" class="chip${gi === detail.colorIdx ? " sel" : ""}" data-gi="${gi}"${out ? " disabled" : ""}>${esc(g.c)}${out ? " 품절" : ""}</button>`;
+    }).join("");
+  } else if (groups.length === 1) {
+    colorRow.style.display = "none";
+    const c = displayColor(p, groups[0]);
+    if (c) {
+      soloColor.style.display = "";
+      soloColor.textContent = "컬러: " + c;
+    } else {
+      soloColor.style.display = "none";
+    }
+  }
+
+  const g = detail.colorIdx >= 0 ? groups[detail.colorIdx] : null;
+  if (!g) {
+    sizeChips.innerHTML = "";
+    sizeChips.style.display = "none";
+    sizeHint.style.display = "";
+    sizeHint.textContent = "컬러를 먼저 선택해 주세요";
+    pick.textContent = "";
+  } else {
+    sizeChips.style.display = "";
+    sizeHint.style.display = "none";
+    sizeChips.innerHTML = g.list.map((o, si) =>
+      `<button type="button" class="chip${si === detail.sizeIdx ? " sel" : ""}" data-si="${si}"${o[3] ? " disabled" : ""}>${esc(o[0])}${o[3] ? " 품절" : ""}</button>`
+    ).join("");
+    pick.textContent = detail.sizeIdx >= 0
+      ? [displayColor(p, g), g.list[detail.sizeIdx][0]].filter(Boolean).join(" · ")
+      : displayColor(p, g);
+  }
+
+  const sel = selectedOption();
+  document.getElementById("sPrice").textContent = won(sel ? sel.price : p.priceNum);
+  document.getElementById("sPriceNote").textContent = p.priceNote || "";
+  document.getElementById("dQty").textContent = String(detail.qty);
+  document.getElementById("dQtyMinus").disabled = detail.qty <= 1;
+  document.getElementById("dQtyPlus").disabled = detail.qty >= MAX_QTY;
+}
+
+document.getElementById("sColorChips").addEventListener("click", e => {
+  const b = e.target.closest("button[data-gi]");
+  if (!b || b.disabled) return;
+  const gi = Number(b.dataset.gi);
+  if (gi !== detail.colorIdx) {
+    detail.colorIdx = gi;
+    detail.sizeIdx = -1;
+    detail.qty = 1;
+  }
+  renderDetailOptions();
+});
+
+document.getElementById("sSizeChips").addEventListener("click", e => {
+  const b = e.target.closest("button[data-si]");
+  if (!b || b.disabled) return;
+  detail.sizeIdx = Number(b.dataset.si);
+  detail.qty = 1;
+  renderDetailOptions();
+});
+
+document.getElementById("dQtyMinus").addEventListener("click", () => {
+  if (detail.qty > 1) { detail.qty--; renderDetailOptions(); }
+});
+
+document.getElementById("dQtyPlus").addEventListener("click", () => {
+  if (detail.qty >= MAX_QTY) { toast("한 옵션당 최대 " + MAX_QTY + "개까지 담을 수 있어요"); return; }
+  detail.qty++;
+  renderDetailOptions();
+});
+
 function openDetail(id) {
   const p = ITEMS.find(x => x.id === id);
   if (!p) return;
   currentImgs = p.imgs;
-  sGallery.innerHTML = currentImgs.map((src, i) => `<img src="${src}" alt="${p.name} ${i+1}">`).join("");
+  sGallery.innerHTML = currentImgs.map((src, i) => `<img src="${src}" alt="${esc(p.name)} ${i + 1}">`).join("");
   sGallery.scrollLeft = 0;
   if (currentImgs.length > 1) {
     gCounter.style.display = "";
     gDots.style.display = "flex";
-    gDots.innerHTML = currentImgs.map((_, i) => `<span class="g-dot${i===0?' active':''}"></span>`).join("");
+    gDots.innerHTML = currentImgs.map((_, i) => `<span class="g-dot${i === 0 ? " active" : ""}"></span>`).join("");
     updateDots(0);
   } else {
     gCounter.style.display = "none";
@@ -614,8 +1092,6 @@ function openDetail(id) {
   }
   document.getElementById("sCat").textContent = p.cat;
   document.getElementById("sTitle").textContent = p.name;
-  document.getElementById("sPrice").textContent = p.price;
-  document.getElementById("sPriceNote").textContent = p.priceNote || "";
   document.getElementById("sColors").textContent = p.colors;
   document.getElementById("sSizes").innerHTML = p.sizeDetail.join("<br>");
   const matWrap = document.getElementById("sMatWrap");
@@ -632,15 +1108,278 @@ function openDetail(id) {
   } else {
     warn.style.display = "none";
   }
+  resetDetailSelection(p);
+  renderDetailOptions();
   document.getElementById("sheet").scrollTop = 0;
   backdrop.classList.add("open");
   backdrop.setAttribute("aria-hidden", "false");
+  updateBodyLock();
 }
 
 function closeDetail() {
   backdrop.classList.remove("open");
   backdrop.setAttribute("aria-hidden", "true");
+  updateBodyLock();
 }
+
+function updateBodyLock() {
+  const open = backdrop.classList.contains("open") || cartBackdrop.classList.contains("open");
+  document.body.style.overflow = open ? "hidden" : "";
+}
+
+document.getElementById("addCartBtn").addEventListener("click", () => {
+  const p = detail.item;
+  if (!p) return;
+  if (detail.colorIdx < 0) { toast("컬러를 먼저 선택해 주세요"); return; }
+  if (detail.sizeIdx < 0) { toast("사이즈를 먼저 선택해 주세요"); return; }
+  const sel = selectedOption();
+  if (!sel) return;
+  if (sel.soldout) { toast("품절된 옵션이에요"); return; }
+  const key = p.id + "|" + sel.oname;
+  const old = cart.items.find(x => x.key === key);
+  if (old) old.qty = Math.min(MAX_QTY, old.qty + detail.qty);
+  else {
+    cart.items.push({
+      key,
+      pid: p.id,
+      name: p.name,
+      color: displayColor(p, sel.group),
+      size: sel.size,
+      oname: sel.oname,
+      price: sel.price,
+      qty: detail.qty
+    });
+  }
+  saveCart();
+  renderFab();
+  const addedQty = detail.qty;
+  closeDetail();
+  toast(p.name + " " + addedQty + "개를 장바구니에 담았어요");
+});
+
+/* ---------- 장바구니 ---------- */
+function loadCart() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(CART_KEY) || "null");
+    if (raw && Array.isArray(raw.items)) {
+      return {
+        ship: raw.ship === "jeju" ? "jeju" : "normal",
+        items: raw.items
+          .filter(x => x && typeof x.key === "string" && typeof x.oname === "string" && typeof x.name === "string" && Number.isFinite(x.price) && Number.isFinite(x.qty) && x.qty > 0)
+          .map(x => ({ ...x, qty: Math.min(MAX_QTY, Math.max(1, Math.round(x.qty))) }))
+      };
+    }
+  } catch (e) {}
+  return { ship: "normal", items: [] };
+}
+
+function saveCart() {
+  try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {}
+}
+
+function cartCount() { return cart.items.reduce((n, x) => n + x.qty, 0); }
+function cartSubtotal() { return cart.items.reduce((n, x) => n + x.price * x.qty, 0); }
+function cartShipFee() { return (SHIP[cart.ship] || SHIP.normal).fee; }
+function cartTotal() { return cartSubtotal() + cartShipFee(); }
+
+function renderFab() {
+  const n = cartCount();
+  const badge = document.getElementById("cartBadge");
+  badge.hidden = n === 0;
+  badge.textContent = String(n);
+  document.getElementById("cartFabTotal").textContent = n ? won(cartTotal()) : "";
+}
+
+function itemOptText(it) { return [it.color, it.size].filter(Boolean).join(" · "); }
+
+function buildOrderText() {
+  const lines = ["[아유키마켓 주문서]"];
+  cart.items.forEach((it, i) => {
+    lines.push((i + 1) + ". " + it.oname + " × " + it.qty + " = " + won(it.price * it.qty));
+  });
+  lines.push("");
+  lines.push("상품 합계: " + won(cartSubtotal()));
+  lines.push("배송비: " + won(cartShipFee()) + " (" + SHIP[cart.ship].name + ")");
+  lines.push("최종 결제 예정: " + won(cartTotal()));
+  const info = [];
+  const nm = orderInfo.name.trim(), ph = orderInfo.phone.trim(), ad = orderInfo.addr.trim();
+  if (nm) info.push("입금자명: " + nm);
+  if (ph) info.push("연락처: " + ph);
+  if (ad) info.push("배송지: " + ad);
+  if (info.length) { lines.push(""); lines.push(...info); }
+  lines.push("");
+  lines.push("재고 확인 후 입금 안내 부탁드립니다!");
+  return lines.join("\n");
+}
+
+function renderCart() {
+  const body = document.getElementById("cartBody");
+  const n = cartCount();
+  document.getElementById("cartCount").textContent = n ? "(" + n + ")" : "";
+  renderFab();
+  if (!cart.items.length) {
+    body.innerHTML = `<div class="cart-empty">장바구니가 비어 있어요.<br>마음에 드는 옷을 골라 담아 보세요!</div>`;
+    return;
+  }
+  const itemsHtml = cart.items.map((it, i) => `
+    <div class="ci">
+      <div class="ci-top">
+        <div>
+          <div class="ci-name">${esc(it.name)}</div>
+          <div class="ci-opt">${esc(itemOptText(it))} · ${won(it.price)}</div>
+        </div>
+        <button type="button" class="ci-del" data-act="del" data-i="${i}" aria-label="삭제">×</button>
+      </div>
+      <div class="ci-bot">
+        <div class="qty-ctrl">
+          <button type="button" class="qty-btn" data-act="minus" data-i="${i}" aria-label="수량 줄이기"${it.qty <= 1 ? " disabled" : ""}>−</button>
+          <span class="qty-num">${it.qty}</span>
+          <button type="button" class="qty-btn" data-act="plus" data-i="${i}" aria-label="수량 늘리기"${it.qty >= MAX_QTY ? " disabled" : ""}>+</button>
+        </div>
+        <div class="ci-sum">${won(it.price * it.qty)}</div>
+      </div>
+    </div>`).join("");
+  body.innerHTML = `
+    ${itemsHtml}
+    <div class="seg" role="group" aria-label="배송 방식">
+      <button type="button" class="seg-btn${cart.ship === "normal" ? " sel" : ""}" data-ship="normal">일반택배 4,000원</button>
+      <button type="button" class="seg-btn${cart.ship === "jeju" ? " sel" : ""}" data-ship="jeju">제주·도서산간 7,000원</button>
+    </div>
+    <div class="sum-box">
+      <div class="sum-row"><span>상품 합계</span><span id="sumItems">${won(cartSubtotal())}</span></div>
+      <div class="sum-row"><span>배송비 (${SHIP[cart.ship].name})</span><span id="sumShip">${won(cartShipFee())}</span></div>
+      <div class="sum-row total"><span>최종 결제 예정</span><b id="sumTotal">${won(cartTotal())}</b></div>
+    </div>
+    <label class="fld"><span>입금자명 / 성함 <em>선택</em></span>
+      <input type="text" id="oName" placeholder="예: 홍길동" autocomplete="name" value="${esc(orderInfo.name)}">
+    </label>
+    <label class="fld"><span>연락처 <em>선택</em></span>
+      <input type="tel" id="oPhone" placeholder="예: 010-0000-0000" autocomplete="tel" value="${esc(orderInfo.phone)}">
+    </label>
+    <label class="fld"><span>배송지 (주소) <em>선택</em></span>
+      <input type="text" id="oAddr" placeholder="예: 서울시 강남구 테헤란로 1, 101동 101호" autocomplete="street-address" value="${esc(orderInfo.addr)}">
+    </label>
+    <a class="order-btn copy-big" id="copyOrderBtn" href="${KAKAO_URL}" target="_blank" rel="noopener">주문서 복사하고 카톡으로 보내기</a>
+    <p class="cart-note">주문서를 보내면 재고 확인 후 입금 계좌를 안내해 드려요.</p>
+    <div class="copy-box" id="copyBox" hidden>
+      <div class="copy-head"><span id="copyHeadText">주문서 미리보기</span><button type="button" id="recopyBtn">다시 복사</button></div>
+      <textarea id="copyText" readonly rows="9"></textarea>
+      <p class="copy-hint">카톡채널 채팅창에 붙여넣기 해서 보내 주세요. 복사가 안 되면 위 주문서를 길게 눌러 전체 선택 → 복사!</p>
+      <a class="copy-kakao" href="${KAKAO_URL}" target="_blank" rel="noopener">카톡채널 다시 열기 →</a>
+    </div>`;
+}
+
+function copyTextNow(text) {
+  let ok = false;
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "0";
+    ta.style.width = "1px";
+    ta.style.height = "1px";
+    ta.style.opacity = "0";
+    ta.style.fontSize = "16px";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+  } catch (e) { ok = false; }
+  if (ok) return true;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(
+      () => toast("주문서 복사 완료! 카톡에 붙여넣기 하세요"),
+      () => {}
+    );
+  }
+  return false;
+}
+
+document.getElementById("cartBody").addEventListener("click", e => {
+  const shipBtn = e.target.closest("button[data-ship]");
+  if (shipBtn) {
+    if (cart.ship !== shipBtn.dataset.ship) {
+      cart.ship = shipBtn.dataset.ship;
+      saveCart();
+      renderCart();
+    }
+    return;
+  }
+  const actBtn = e.target.closest("button[data-act]");
+  if (actBtn) {
+    const i = Number(actBtn.dataset.i);
+    const it = cart.items[i];
+    if (!it) return;
+    const act = actBtn.dataset.act;
+    if (act === "del") cart.items.splice(i, 1);
+    else if (act === "minus" && it.qty > 1) it.qty--;
+    else if (act === "plus" && it.qty < MAX_QTY) it.qty++;
+    saveCart();
+    renderCart();
+    return;
+  }
+  if (e.target.closest("#copyOrderBtn")) {
+    if (!cart.items.length) { e.preventDefault(); toast("장바구니에 담긴 상품이 없어요"); return; }
+    const text = buildOrderText();
+    const ok = copyTextNow(text);
+    const box = document.getElementById("copyBox");
+    document.getElementById("copyText").value = text;
+    document.getElementById("copyHeadText").textContent = ok ? "주문서 복사 완료 · 미리보기" : "주문서 미리보기";
+    box.hidden = false;
+    toast(ok ? "주문서 복사 완료! 카톡에 붙여넣기 하세요" : "복사가 안 되면 미리보기 박스를 길게 눌러 복사해 주세요");
+    return;
+  }
+  if (e.target.closest("#recopyBtn")) {
+    const ta = document.getElementById("copyText");
+    if (!ta) return;
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    const ok = copyTextNow(ta.value);
+    toast(ok ? "주문서 다시 복사 완료!" : "텍스트를 길게 눌러 전체 선택 후 복사해 주세요");
+    return;
+  }
+});
+
+document.getElementById("cartBody").addEventListener("input", e => {
+  const id = e.target.id;
+  if (id === "oName") orderInfo.name = e.target.value;
+  else if (id === "oPhone") orderInfo.phone = e.target.value;
+  else if (id === "oAddr") orderInfo.addr = e.target.value;
+  else return;
+  const box = document.getElementById("copyBox");
+  if (box && !box.hidden) {
+    document.getElementById("copyText").value = buildOrderText();
+    document.getElementById("copyHeadText").textContent = "내용이 바뀌었어요 · 다시 복사해 주세요";
+  }
+});
+
+function openCart() {
+  renderCart();
+  cartBackdrop.classList.add("open");
+  cartBackdrop.setAttribute("aria-hidden", "false");
+  document.getElementById("cartSheet").scrollTop = 0;
+  updateBodyLock();
+}
+
+function closeCart() {
+  cartBackdrop.classList.remove("open");
+  cartBackdrop.setAttribute("aria-hidden", "true");
+  updateBodyLock();
+}
+
+cartFab.addEventListener("click", openCart);
+document.getElementById("cartCloseBtn").addEventListener("click", closeCart);
+cartBackdrop.addEventListener("click", e => { if (e.target === cartBackdrop) closeCart(); });
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (cartBackdrop.classList.contains("open")) closeCart();
+  else if (backdrop.classList.contains("open")) closeDetail();
+});
 
 document.getElementById("closeBtn").addEventListener("click", closeDetail);
 backdrop.addEventListener("click", e => { if (e.target === backdrop) closeDetail(); });
@@ -653,6 +1392,8 @@ sortBtn.addEventListener("click", () => {
 
 renderTabs();
 renderGrid();
+renderFab();
+
 </script>
 </body>
 </html>
