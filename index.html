@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>아유키마켓 겨울 바로배송</title>
+<style>
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #EEF0F3;
+  --text: #111214;
+  --quiet: #666B73;
+  --faint: #9AA0A8;
+  --key: #111214;
+  --on-key: #FFFFFF;
+  --red: #D93025;
+  --red-bg: #FDECEA;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .08);
+    --text: #F4F5F7;
+    --quiet: #B0B5BF;
+    --faint: #7E8490;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --red: #F28B82;
+    --red-bg: rgb(242 139 130 / .14);
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+  padding-bottom: calc(88px + env(safe-area-inset-bottom));
+}
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px 14px 0;
+}
+header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.sub {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--quiet);
+}
+.badge {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--quiet);
+  background: var(--fill);
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+.controls {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--ground);
+  padding: 6px 0 10px;
+  min-width: 0;
+}
+.search-wrap {
+  position: relative;
+  margin-bottom: 10px;
+}
+.search {
+  width: 100%;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 15px;
+  font-family: inherit;
+  padding: 0 14px;
+  outline: none;
+  appearance: none;
+}
+.search:focus { box-shadow: 0 0 0 2px var(--key); }
+.search::placeholder { color: var(--faint); }
+.tabs {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+  min-width: 0;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex-shrink: 0;
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--quiet);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+.tab:active { transform: scale(.96); }
+.tab.active {
+  background: var(--key);
+  color: var(--on-key);
+}
+.meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 6px 2px 10px;
+  font-size: 13px;
+  color: var(--quiet);
+}
+.sort-btn {
+  border: 0;
+  background: transparent;
+  color: var(--quiet);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 0;
+  cursor: pointer;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (min-width: 640px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+}
+@media (min-width: 880px) {
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform 120ms ease-out;
+}
+.card:active { transform: scale(.97); }
+.thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: var(--fill);
+  overflow: hidden;
+}
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.pic-count {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  background: rgb(0 0 0 / .58);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 999px;
+}
+.info {
+  padding: 10px 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+.cat-tag {
+  font-size: 11px;
+  color: var(--quiet);
+  font-weight: 600;
+}
+.name {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.price {
+  font-size: 15px;
+  font-weight: 800;
+  margin-top: 2px;
+}
+.size-row {
+  font-size: 12px;
+  color: var(--quiet);
+  margin-top: auto;
+  padding-top: 4px;
+}
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 48px 16px;
+  color: var(--quiet);
+  font-size: 14px;
+}
+.dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+  background: var(--ground);
+  display: flex;
+  justify-content: center;
+}
+.dock-btn {
+  width: 100%;
+  max-width: 932px;
+  height: 50px;
+  border-radius: 14px;
+  background: var(--key);
+  color: var(--on-key);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 120ms ease-out;
+}
+.dock-btn:active { transform: scale(.98); }
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / .48);
+  z-index: 50;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease-out;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.sheet {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  background: var(--card);
+  border-radius: 22px 22px 0 0;
+  overflow-y: auto;
+  padding-bottom: calc(20px + env(safe-area-inset-bottom));
+  transform: translateY(24px);
+  transition: transform 200ms ease-out;
+}
+@media (min-width: 640px) {
+  .backdrop { align-items: center; padding: 20px; }
+  .sheet { border-radius: 22px; max-height: 88vh; }
+}
+.backdrop.open .sheet { transform: translateY(0); }
+
+.gallery-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 440px;
+  background: var(--fill);
+  overflow: hidden;
+}
+.gallery {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.gallery::-webkit-scrollbar { display: none; }
+.gallery img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scroll-snap-align: start;
+  display: block;
+}
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 0;
+  background: rgb(0 0 0 / .56);
+  color: #FFFFFF;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.g-counter {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  background: rgb(0 0 0 / .56);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.g-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  pointer-events: none;
+}
+.g-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / .45);
+  transition: transform 150ms ease-out, background 150ms ease-out;
+}
+.g-dot.active {
+  background: #FFFFFF;
+  transform: scale(1.25);
+}
+.sheet-body {
+  padding: 16px 18px 0;
+}
+.sheet-cat {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--quiet);
+}
+.sheet-title {
+  margin: 4px 0 6px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.sheet-price {
+  font-size: 22px;
+  font-weight: 800;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.sheet-price-note {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--quiet);
+}
+.facts {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.fact {
+  background: var(--fill);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.fact-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--quiet);
+  margin-bottom: 4px;
+}
+.fact-val {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.warn {
+  margin-top: 12px;
+  background: var(--red-bg);
+  color: var(--red);
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.ship-info {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--quiet);
+  line-height: 1.5;
+}
+.order-btn {
+  margin-top: 16px;
+  width: 100%;
+  height: 50px;
+  border-radius: 14px;
+  background: var(--key);
+  color: var(--on-key);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.order-btn:active { transform: scale(.98); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>아유키마켓</h1>
+      <p class="sub">겨울 강아지옷 바로배송 · 무통장 · 안전결제</p>
+    </div>
+    <span class="badge">당일발송 15:30 마감</span>
+  </header>
+
+  <div class="controls">
+    <div class="search-wrap">
+      <input id="q" class="search" type="search" placeholder="상품명, 컬러, 사이즈 검색 (예: 핑크, 5XL, 패딩)" autocomplete="off">
+    </div>
+    <div class="tabs" id="tabs"></div>
+  </div>
+
+  <div class="meta-bar">
+    <span id="count">26개 상품</span>
+    <button type="button" class="sort-btn" id="sortBtn">기본순</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="dock">
+  <a class="dock-btn" href="https://witchform.com/formViewer/slim.php?idx=1111362">전체 주문서(윗치폼) 바로가기</a>
+</div>
+
+<div class="backdrop" id="backdrop" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" id="sheet">
+    <div class="gallery-wrap">
+      <div class="gallery" id="sGallery"></div>
+      <div class="g-counter" id="gCounter">1 / 1</div>
+      <div class="g-dots" id="gDots"></div>
+      <button type="button" class="close-btn" id="closeBtn" aria-label="닫기">×</button>
+    </div>
+    <div class="sheet-body">
+      <div class="sheet-cat" id="sCat"></div>
+      <h2 class="sheet-title" id="sTitle"></h2>
+      <div class="sheet-price">
+        <span id="sPrice"></span>
+        <span class="sheet-price-note" id="sPriceNote"></span>
+      </div>
+      <div class="facts">
+        <div class="fact">
+          <div class="fact-label">컬러</div>
+          <div class="fact-val" id="sColors"></div>
+        </div>
+        <div class="fact">
+          <div class="fact-label">사이즈 (가슴둘레 × 등길이 cm)</div>
+          <div class="fact-val" id="sSizes"></div>
+        </div>
+        <div class="fact" id="sMatWrap">
+          <div class="fact-label">소재 · 안감</div>
+          <div class="fact-val" id="sMat"></div>
+        </div>
+      </div>
+      <div class="warn" id="sWarn" style="display:none"></div>
+      <p class="ship-info">오후 3시 30분 이전 입금 시 당일발송 · 일반택배 4,000원 / 제주·도서산간 7,000원</p>
+      <a class="order-btn" href="https://witchform.com/formViewer/slim.php?idx=1111362">주문서에서 바로 주문하기</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const ITEMS = [{"id": 1, "img": "img/p01_1.jpg", "cat": "패딩", "name": "더도그페이스 패딩조끼", "price": "16,000원", "priceNum": 16000, "priceNote": "2XL~4XL 17,000원", "colors": "핑크 · 블랙", "sizes": "S~4XL", "sizeDetail": ["핑크: S(36×25) · M(42×29) · L(50×33) · XL(58×37) · 2XL(65×42) · 3XL(73×50) · 4XL(80×60)", "블랙: M(42×29) · L(50×33)"], "material": "충전재: 솜패딩", "note": "", "imgs": ["img/p01_1.jpg", "img/p01_2.jpg", "img/p01_3.jpg", "img/p01_4.jpg"]}, {"id": 2, "img": "img/p02_1.jpg", "cat": "티·후드", "name": "더도그페이스 기모 후드티", "price": "8,000원", "priceNum": 8000, "priceNote": "2XL~5XL 9,000원", "colors": "블랙 · 그레이 · 핑크 · 레드", "sizes": "XS~5XL", "sizeDetail": ["블랙: XS(28×20) · S(34×24) · M(36×26) · L(42×28) · XL(46×32) · 2XL(52×34) · 3XL(57×38) · 4XL(61×44) · 5XL(64×46)", "그레이 · 핑크 · 레드: 상세 옵션 확인"], "material": "안감: 피치기모", "note": "", "imgs": ["img/p02_1.jpg", "img/p02_2.jpg"]}, {"id": 3, "img": "img/p03_1.jpg", "cat": "조끼", "name": "무스탕", "price": "8,500원", "priceNum": 8500, "priceNote": "", "colors": "브라운 · 아이보리", "sizes": "XS~XL", "sizeDetail": ["XS(32×20) · S(37×25) · M(42×30) · L(47×35) · XL(52×40)", "브라운: XS · M · L · XL / 아이보리: XS · S · M · L · XL"], "material": "겉면 스웨이드 · 안감 양털(뽀글이)", "note": "산책 시 옷 고리 대신 하네스/목줄 착용 권장 · 찍찍이·모자 미포함", "imgs": ["img/p03_1.jpg", "img/p03_2.jpg", "img/p03_3.jpg", "img/p03_4.jpg"]}, {"id": 4, "img": "img/p04_1.jpg", "cat": "올인원", "name": "더도그페이스 올인원", "price": "13,000원", "priceNum": 13000, "priceNote": "", "colors": "머스타드", "sizes": "S~XXL", "sizeDetail": ["S(35×25) · M(40×30) · L(45×35) · XL(50×40) · XXL(55×45)"], "material": "충전재: 솜패딩", "note": "산책 시 옷 고리 대신 하네스/목줄 착용 권장", "imgs": ["img/p04_1.jpg", "img/p04_2.jpg", "img/p04_3.jpg", "img/p04_4.jpg"]}, {"id": 5, "img": "img/p05_1.jpg", "cat": "니트·가디건", "name": "디올 가디건", "price": "13,500원", "priceNum": 13500, "priceNote": "", "colors": "단일 컬러", "sizes": "M~2XL", "sizeDetail": ["M(35×25) · L(40×30) · XL(45×35) · 2XL(50×40)"], "material": "소재: 니트", "note": "", "imgs": ["img/p05_1.jpg", "img/p05_2.jpg", "img/p05_3.jpg"]}, {"id": 6, "img": "img/p06_1.jpg", "cat": "패딩", "name": "더펫페이스 플리스 패딩", "price": "13,000원", "priceNum": 13000, "priceNote": "똑딱이", "colors": "블루 · 연그레이", "sizes": "S~2XL", "sizeDetail": ["S(34×25) · M(38×30) · L(42×35) · XL(50×40) · 2XL(54×45)", "블루: S~2XL / 연그레이: L~2XL"], "material": "폴리에스터 후리스 · 충전재: 솜패딩", "note": "산책 시 옷 고리 대신 하네스/목줄 착용 권장", "imgs": ["img/p06_1.jpg", "img/p06_2.jpg", "img/p06_3.jpg"]}, {"id": 7, "img": "img/p07_1.jpg", "cat": "조끼", "name": "도그페이스 플리스", "price": "11,000원", "priceNum": 11000, "priceNote": "똑딱이", "colors": "블루 · 핑크", "sizes": "S~XL", "sizeDetail": ["S(34×25) · M(38×30) · L(44×35) · XL(48×40)", "블루: S · L · XL / 핑크: S · M · L · XL"], "material": "폴리에스터 후리스(양털)", "note": "", "imgs": ["img/p07_1.jpg", "img/p07_2.jpg", "img/p07_3.jpg", "img/p07_4.jpg"]}, {"id": 8, "img": "img/p08_1.jpg", "cat": "니트·가디건", "name": "멍버리", "price": "13,500원", "priceNum": 13500, "priceNote": "", "colors": "단일 컬러", "sizes": "XS~XL", "sizeDetail": ["XS(30×20) · S(35×25) · M(40×30) · L(45×35) · XL(50×40)"], "material": "", "note": "", "imgs": ["img/p08_1.jpg", "img/p08_2.jpg", "img/p08_3.jpg"]}, {"id": 9, "img": "img/p09_1.jpg", "cat": "패딩", "name": "멍넬 공주 치마 패딩", "price": "15,000원", "priceNum": 15000, "priceNote": "", "colors": "블랙", "sizes": "XS~XL", "sizeDetail": ["XS(28×20) · S(34×25) · M(38×30) · XL(48×40)"], "material": "충전재: 솜패딩", "note": "산책 시 옷 고리 대신 하네스/목줄 착용 권장", "imgs": ["img/p09_1.jpg"]}, {"id": 10, "img": "img/p10_1.jpg", "cat": "패딩", "name": "핑크 패딩", "price": "12,500원", "priceNum": 12500, "priceNote": "", "colors": "핑크", "sizes": "S~2XL", "sizeDetail": ["S(35×25) · M(40×30) · L(45×35) · XL(50×40) · 2XL(55×45)"], "material": "충전재: 솜패딩", "note": "", "imgs": ["img/p10_1.jpg", "img/p10_2.jpg"]}, {"id": 11, "img": "img/p11_1.jpg", "cat": "니트·가디건", "name": "루이비멍", "price": "12,500원", "priceNum": 12500, "priceNote": "", "colors": "단일 컬러", "sizes": "M~XL", "sizeDetail": ["M(40×30) · L(45×35) · XL(50×40)"], "material": "소재: 니트", "note": "", "imgs": ["img/p11_1.jpg", "img/p11_2.jpg", "img/p11_3.jpg"]}, {"id": 12, "img": "img/p12_1.jpg", "cat": "올인원", "name": "올인원 팬더", "price": "9,500원", "priceNum": 9500, "priceNote": "", "colors": "팬더색", "sizes": "S~XL", "sizeDetail": ["S(32×23) · M(38×28) · L(44×33) · XL(48×40)"], "material": "소재: 플란넬", "note": "", "imgs": ["img/p12_1.jpg", "img/p12_2.jpg"]}, {"id": 13, "img": "img/p13_1.jpg", "cat": "올인원", "name": "나인 양털 올인원 코트", "price": "12,500원", "priceNum": 12500, "priceNote": "", "colors": "아이보리", "sizes": "S~XL", "sizeDetail": ["S(34-36×22) · M(39-41×27) · L(43-45×32) · XL(48-50×36)"], "material": "폴리에스테르 · 면 (안감: 도톰한 털 안감)", "note": "", "imgs": ["img/p13_1.jpg", "img/p13_2.jpg", "img/p13_3.jpg"]}, {"id": 14, "img": "img/p14_1.jpg", "cat": "패딩", "name": "멍품삼각로고패딩조끼", "price": "13,500원", "priceNum": 13500, "priceNote": "모자 탈부착", "colors": "단일 컬러", "sizes": "S~XL", "sizeDetail": ["S(32×24) · M(37×29) · L(42×34) · XL(50×39)"], "material": "충전재: 솜패딩", "note": "", "imgs": ["img/p14_1.jpg"]}, {"id": 15, "img": "img/p15_1.jpg", "cat": "올인원", "name": "루돌프 올인원 뽀글이", "price": "8,000원", "priceNum": 8000, "priceNote": "", "colors": "레드 · 브라운", "sizes": "M~XL", "sizeDetail": ["레드: L(45×35)", "브라운: M(40×30) · L(45×35) · XL(50×40)"], "material": "폴리에스터 후리스(양털)", "note": "", "imgs": ["img/p15_1.jpg", "img/p15_2.jpg"]}, {"id": 16, "img": "img/p16_1.jpg", "cat": "티·후드", "name": "바인딩 배색 자수 티", "price": "6,500원", "priceNum": 6500, "priceNote": "", "colors": "차콜 · 그린", "sizes": "S~L", "sizeDetail": ["차콜: S(34×25)", "그린: M(38×30) · L(44×35)"], "material": "소재: 데롱 (부드럽고 따뜻한 겨울 보온 원단)", "note": "", "imgs": ["img/p16_1.jpg", "img/p16_2.jpg", "img/p16_3.jpg"]}, {"id": 17, "img": "img/p17_1.jpg", "cat": "올인원", "name": "스마일 코듀로이 올인원 패딩", "price": "13,000원", "priceNum": 13000, "priceNote": "", "colors": "스카이 블루 · 그린 · 브라운", "sizes": "S · XL", "sizeDetail": ["스카이 블루 · 브라운: S(35×25)", "그린: S(35×25) · XL(50×40)"], "material": "겉감 면 · 안감 털 · 충전재: 솜패딩", "note": "", "imgs": ["img/p17_1.jpg", "img/p17_2.jpg", "img/p17_3.jpg", "img/p17_4.jpg"]}, {"id": 18, "img": "img/p18_1.jpg", "cat": "티·후드", "name": "기본 하트티", "price": "7,000원", "priceNum": 7000, "priceNote": "똑딱이", "colors": "블루 · 그린 · 연브라운", "sizes": "S~L", "sizeDetail": ["S(30×27) · M · L(39×36)"], "material": "소재: 폴리에스테르", "note": "", "imgs": ["img/p18_1.jpg", "img/p18_2.jpg", "img/p18_3.jpg", "img/p18_4.jpg"]}, {"id": 19, "img": "img/p19_1.jpg", "cat": "조끼", "name": "독페 플리스 조끼", "price": "11,000원", "priceNum": 11000, "priceNote": "", "colors": "연브라운 · 블랙", "sizes": "M · 2XL", "sizeDetail": ["M(42×30) · 2XL(57×45)"], "material": "폴리에스터 후리스(양털)", "note": "", "imgs": ["img/p19_1.jpg", "img/p19_2.jpg", "img/p19_3.jpg"]}, {"id": 20, "img": "img/p20_1.jpg", "cat": "니트·가디건", "name": "크롬하츠 가디건", "price": "11,500원", "priceNum": 11500, "priceNote": "", "colors": "그레이", "sizes": "S · XL", "sizeDetail": ["그레이: S(35×25) · XL(50×40)"], "material": "", "note": "", "imgs": ["img/p20_1.jpg", "img/p20_2.jpg"]}, {"id": 21, "img": "img/p21_1.jpg", "cat": "조끼", "name": "곰돌이 뽀글이 조끼", "price": "8,000원", "priceNum": 8000, "priceNote": "", "colors": "아이보리 · 브라운", "sizes": "S~XL", "sizeDetail": ["아이보리: S(32×20) · XL(47×35)", "브라운: S(32×20) · M(37×25)"], "material": "폴리에스터 후리스(양털)", "note": "", "imgs": ["img/p21_1.jpg", "img/p21_2.jpg"]}, {"id": 22, "img": "img/p22_1.jpg", "cat": "패딩", "name": "굿럭 소매 체크 패딩", "price": "10,000원", "priceNum": 10000, "priceNote": "", "colors": "베이지", "sizes": "S · XL", "sizeDetail": ["S(35×25) · XL(50×40)"], "material": "충전재: 솜패딩", "note": "산책 시 옷 고리 대신 하네스/목줄 착용 권장", "imgs": ["img/p22_1.jpg", "img/p22_2.jpg", "img/p22_3.jpg", "img/p22_4.jpg"]}, {"id": 23, "img": "img/p23_1.jpg", "cat": "패딩", "name": "럭기 깔깔이 패딩", "price": "11,500원", "priceNum": 11500, "priceNote": "똑딱이", "colors": "연보라노랑", "sizes": "XL", "sizeDetail": ["XL(48×36)"], "material": "충전재: 솜패딩", "note": "산책 시 옷 고리 대신 하네스/목줄 착용 권장", "imgs": ["img/p23_1.jpg", "img/p23_2.jpg", "img/p23_3.jpg"]}, {"id": 24, "img": "img/p24_1.jpg", "cat": "조끼", "name": "할무이 김장 조끼", "price": "8,000원", "priceNum": 8000, "priceNote": "", "colors": "밝은색 · 어두운색", "sizes": "M~XL", "sizeDetail": ["M(38×30) · L(44×35) · XL(48×40)"], "material": "안감: 기모", "note": "", "imgs": ["img/p24_1.jpg", "img/p24_2.jpg", "img/p24_3.jpg"]}, {"id": 25, "img": "img/p25_1.jpg", "cat": "티·후드", "name": "스마일 플라워 기본티", "price": "6,500원", "priceNum": 6500, "priceNote": "", "colors": "핑크 · 블루", "sizes": "S~XL", "sizeDetail": ["S(30×27) · M · L(39×36) · XL (기본 하트티 기준)"], "material": "소재: 폴리에스테르", "note": "", "imgs": ["img/p25_1.jpg", "img/p25_2.jpg", "img/p25_3.jpg"]}, {"id": 26, "img": "img/p26_1.jpg", "cat": "티·후드", "name": "스투시 후드", "price": "8,500원", "priceNum": 8500, "priceNote": "", "colors": "화이트 · 블랙", "sizes": "S~XL", "sizeDetail": ["화이트: M · L · XL / 블랙: S · M · L", "S(34×25) · M(38×30) · L(44×35) · XL(48×40)"], "material": "겉감 폴리에스테르 · 안감 피치기모", "note": "", "imgs": ["img/p26_1.jpg", "img/p26_2.jpg"]}];
+const CATS = ["전체", "패딩", "조끼", "올인원", "니트·가디건", "티·후드"];
+const SORTS = ["기본순", "낮은 가격순", "높은 가격순"];
+
+let activeCat = "전체";
+let sortIdx = 0;
+
+const tabsEl = document.getElementById("tabs");
+const gridEl = document.getElementById("grid");
+const countEl = document.getElementById("count");
+const qEl = document.getElementById("q");
+const sortBtn = document.getElementById("sortBtn");
+const backdrop = document.getElementById("backdrop");
+const sGallery = document.getElementById("sGallery");
+const gCounter = document.getElementById("gCounter");
+const gDots = document.getElementById("gDots");
+let currentImgs = [];
+
+function renderTabs() {
+  tabsEl.innerHTML = CATS.map(c =>
+    `<button type="button" class="tab ${c === activeCat ? 'active' : ''}" data-cat="${c}">${c}</button>`
+  ).join("");
+  tabsEl.querySelectorAll(".tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeCat = btn.dataset.cat;
+      renderTabs();
+      renderGrid();
+    });
+  });
+}
+
+function renderGrid() {
+  const kw = qEl.value.trim().toLowerCase();
+  let list = ITEMS.filter(p => {
+    if (activeCat !== "전체" && p.cat !== activeCat) return false;
+    if (!kw) return true;
+    const hay = [p.name, p.cat, p.colors, p.sizes, p.material, p.sizeDetail.join(" ")].join(" ").toLowerCase();
+    return hay.includes(kw);
+  });
+  if (sortIdx === 1) list = [...list].sort((a, b) => a.priceNum - b.priceNum);
+  if (sortIdx === 2) list = [...list].sort((a, b) => b.priceNum - a.priceNum);
+
+  countEl.textContent = `${list.length}개 상품`;
+  if (!list.length) {
+    gridEl.innerHTML = `<div class="empty">조건에 맞는 옷이 없어요.</div>`;
+    return;
+  }
+  gridEl.innerHTML = list.map(p => `
+    <button type="button" class="card" data-id="${p.id}">
+      <div class="thumb">
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        ${p.imgs.length > 1 ? `<span class="pic-count">${p.imgs.length}장</span>` : ""}
+      </div>
+      <div class="info">
+        <div class="cat-tag">${p.cat}</div>
+        <div class="name">${p.name}</div>
+        <div class="price">${p.price}</div>
+        <div class="size-row">${p.colors} · ${p.sizes}</div>
+      </div>
+    </button>
+  `).join("");
+  gridEl.querySelectorAll(".card").forEach(card => {
+    card.addEventListener("click", () => openDetail(Number(card.dataset.id)));
+  });
+}
+
+function updateDots(idx) {
+  gCounter.textContent = `${idx + 1} / ${currentImgs.length}`;
+  gDots.querySelectorAll(".g-dot").forEach((d, i) => d.classList.toggle("active", i === idx));
+}
+
+sGallery.addEventListener("scroll", () => {
+  const w = sGallery.clientWidth || 1;
+  const idx = Math.min(currentImgs.length - 1, Math.max(0, Math.round(sGallery.scrollLeft / w)));
+  updateDots(idx);
+});
+
+function openDetail(id) {
+  const p = ITEMS.find(x => x.id === id);
+  if (!p) return;
+  currentImgs = p.imgs;
+  sGallery.innerHTML = currentImgs.map((src, i) => `<img src="${src}" alt="${p.name} ${i+1}">`).join("");
+  sGallery.scrollLeft = 0;
+  if (currentImgs.length > 1) {
+    gCounter.style.display = "";
+    gDots.style.display = "flex";
+    gDots.innerHTML = currentImgs.map((_, i) => `<span class="g-dot${i===0?' active':''}"></span>`).join("");
+    updateDots(0);
+  } else {
+    gCounter.style.display = "none";
+    gDots.style.display = "none";
+  }
+  document.getElementById("sCat").textContent = p.cat;
+  document.getElementById("sTitle").textContent = p.name;
+  document.getElementById("sPrice").textContent = p.price;
+  document.getElementById("sPriceNote").textContent = p.priceNote || "";
+  document.getElementById("sColors").textContent = p.colors;
+  document.getElementById("sSizes").innerHTML = p.sizeDetail.join("<br>");
+  const matWrap = document.getElementById("sMatWrap");
+  if (p.material) {
+    document.getElementById("sMat").textContent = p.material;
+    matWrap.style.display = "";
+  } else {
+    matWrap.style.display = "none";
+  }
+  const warn = document.getElementById("sWarn");
+  if (p.note) {
+    warn.textContent = p.note;
+    warn.style.display = "";
+  } else {
+    warn.style.display = "none";
+  }
+  document.getElementById("sheet").scrollTop = 0;
+  backdrop.classList.add("open");
+  backdrop.setAttribute("aria-hidden", "false");
+}
+
+function closeDetail() {
+  backdrop.classList.remove("open");
+  backdrop.setAttribute("aria-hidden", "true");
+}
+
+document.getElementById("closeBtn").addEventListener("click", closeDetail);
+backdrop.addEventListener("click", e => { if (e.target === backdrop) closeDetail(); });
+qEl.addEventListener("input", renderGrid);
+sortBtn.addEventListener("click", () => {
+  sortIdx = (sortIdx + 1) % SORTS.length;
+  sortBtn.textContent = SORTS[sortIdx];
+  renderGrid();
+});
+
+renderTabs();
+renderGrid();
+</script>
+</body>
+</html>
